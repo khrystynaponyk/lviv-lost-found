@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Подати оголошення — Бюро знахідок Львів</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container my-5" style="max-width: 720px;">
+    <a href="/" class="btn btn-link text-decoration-none mb-3">← Повернутися до стрічки</a>
+    <div class="card border-0 shadow-sm p-4">
+        <h4 class="mb-3">Нове оголошення про втрату або знахідку</h4>
+        <form method="post" action="/items/new">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Тип оголошення</label>
+                    <select name="type" class="form-select" required>
+                        <option value="lost">Я загубив(ла) річ</option>
+                        <option value="found">Я знайшов(ла) річ</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Дата події</label>
+                    <input type="date" name="eventDate" class="form-control" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Заголовок оголошення</label>
+                    <input type="text" name="title" class="form-control"
+                           placeholder="Напр.: Загублено студентський квиток біля 1-го корпусу" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Категорія</label>
+                    <select name="categoryId" class="form-select" required>
+                        <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.title}"></option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Район Львова</label>
+                    <select name="districtId" class="form-select" required>
+                        <option th:each="dist : ${districts}" th:value="${dist.id}" th:text="${dist.name}"></option>
+                    </select>
+                </div>
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Публічний опис та місце події</label>
+                    <textarea name="description" rows="3" class="form-control" required></textarea>
+                </div>
+                <div class="col-12">
+                    <label class="form-label fw-semibold text-primary">
+                        Особлива прикмета для перевірки власника (верифікація)
+                    </label>
+                    <input type="text" name="secretDetail" class="form-control"
+                           placeholder="Напр.: подряпина ззаду, наклейка або ім'я всередині" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Автор оголошення (демо-користувач)</label>
+                    <select name="userId" class="form-select" required>
+                        <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.name + ' (' + u.telegram + ')'}"></option>
+                    </select>
+                </div>
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-primary w-100">Опублікувати оголошення</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
